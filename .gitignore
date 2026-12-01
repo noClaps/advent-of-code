@@ -1,0 +1,8 @@
+input.txt
+
+/2025/target
+
+/2026/*.beam
+/2026/*.ez
+/2026/build
+/2026/erl_crash.dump
