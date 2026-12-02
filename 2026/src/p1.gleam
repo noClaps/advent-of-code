@@ -5,9 +5,9 @@ import gleam/result
 import gleam/string
 import simplifile
 
-pub fn p1() {
+pub fn main() {
   let lines =
-    result.unwrap(simplifile.read("src/p1/input.txt"), "")
+    result.unwrap(simplifile.read("src/input.txt"), "")
     |> string.split("\n")
   let ans =
     list.unique(lines)

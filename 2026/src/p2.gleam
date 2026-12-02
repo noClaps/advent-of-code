@@ -4,9 +4,9 @@ import gleam/result
 import gleam/string
 import simplifile
 
-pub fn p2() {
+pub fn main() {
   let file =
-    simplifile.read("src/p2/input.txt")
+    simplifile.read("src/input.txt")
     |> result.unwrap("")
     |> string.trim
     |> string.split("")
