@@ -15,11 +15,11 @@ pub fn main() {
   echo ans.0
 
   // part 2: cheated using https://github.com/voytxt/aoc-gleam/blob/main/src/aoc_2026/day02_2.gleam
-  // i dont even get why this solution works, im not submitting it
-  // i dont like gleam
   let ans =
     file
+    // start at 'r'
     |> list.prepend("r")
+    // distance from 'r' to next char
     |> list.map(fn(char) {
       case char {
         "o" -> 1
@@ -27,11 +27,14 @@ pub fn main() {
         "g" -> 3
         "b" -> 4
         "v" -> 5
+        // this is so that the 'r' -> 'r' move happens first, which will always be the biggest since we start at 'r'
         "r" -> 6
         _ -> panic
       }
     })
+    // sort by largest distance from 'r' (greedy algorithm)
     |> list.sort(fn(a, b) { int.compare(b, a) })
+    // calculate total distance
     |> list.window_by_2
     |> list.map(fn(a) { distance(a.0, a.1) })
     |> int.sum
