@@ -14,42 +14,27 @@ pub fn main() {
     list.fold(file, #(0, "r"), fn(acc, char) { waypoints(acc.1, char, acc.0) })
   echo ans.0
 
-  // part 2: cheated using https://github.com/voytxt/aoc-gleam/blob/main/src/aoc_2026/day02_2.gleam
+  // originally cheated using
+  // https://github.com/voytxt/aoc-gleam/blob/main/src/aoc_2026/day02_2.gleam
+  // but i figured it out on my own eventually
   let ans =
     file
-    // start at 'r'
-    |> list.prepend("r")
-    // distance from 'r' to next char
-    |> list.map(fn(char) {
-      case char {
-        "o" -> 1
-        "y" -> 2
-        "g" -> 3
-        "b" -> 4
-        "v" -> 5
-        // this is so that the 'r' -> 'r' move happens first, which will always be the biggest since we start at 'r'
-        "r" -> 6
+    |> list.map(fn(a) {
+      case a {
+        "r" -> #(a, 6)
+        "v" -> #(a, 5)
+        "b" -> #(a, 4)
+        "g" -> #(a, 3)
+        "y" -> #(a, 2)
+        "o" -> #(a, 1)
         _ -> panic
       }
     })
-    // sort by largest distance from 'r' (greedy algorithm)
-    |> list.sort(fn(a, b) { int.compare(b, a) })
-    // calculate total distance
-    |> list.window_by_2
-    |> list.map(fn(a) { distance(a.0, a.1) })
-    |> int.sum
+    |> list.sort(fn(a, b) { int.compare(b.1, a.1) })
+    |> list.fold(#(0, "r"), fn(acc, char) { waypoints(acc.1, char.0, acc.0) })
+  echo ans.0
 
-  echo ans
   Nil
-}
-
-fn distance(from, to) {
-  case from, to {
-    _, _ if from == to -> 6
-    _, _ if from < to -> to - from
-    _, _ if from > to -> { to + 6 } - from
-    _, _ -> panic
-  }
 }
 
 fn waypoints(current, search, n) {
